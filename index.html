@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа 3 — Задание 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 10px;
+            background-color: #f4f7fa;
+        }
+        /* Шапка сайта */
+        .header {
+            background: linear-gradient(to right, #cce5ff, #99ccff);
+            text-align: center;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+        .header h1 {
+            margin: 0;
+            color: red;
+            font-style: italic;
+            font-size: 42px;
+            letter-spacing: 3px;
+            font-weight: normal;
+        }
+
+        /* Горизонтальное меню */
+        .nav {
+            background: linear-gradient(to bottom, #e6f2ff, #b3d9ff);
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .nav a {
+            float: left;
+            display: block;
+            padding: 12px 28px;
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            font-size: 15px;
+            background: linear-gradient(to bottom, #ffffff, #e6eef5);
+            border-right: 1px solid #99b3cc;
+            border-radius: 5px 5px 0 0;
+            margin-right: 2px;
+        }
+        .nav a:hover {
+            background: linear-gradient(to bottom, #d9e6f2, #b3cce6);
+        }
+
+        /* Трехколоночный макет (порядок в HTML: левый, правый, затем центральный!) */
+        .left-col {
+            float: left;
+            width: 190px;
+            background-color: #b3d9ff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+        .right-col {
+            float: right;
+            width: 190px;
+            background-color: #b3d9ff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+        .center-col {
+            overflow: hidden; /* Занимает всё оставшееся пространство между колонками */
+            background-color: #d9ecff;
+            padding: 15px;
+            margin: 0 202px; /* Отступы под ширину боковых колонок + зазор */
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 0; /* Убираем пробелы между inline-block иконками */
+        }
+
+        /* Оформление блоков внутри боковых колонок */
+        .widget {
+            background-color: #eef6ff;
+            border-radius: 5px;
+            padding: 8px;
+            margin-bottom: 12px;
+            box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .widget:last-child {
+            margin-bottom: 0;
+        }
+        .widget-title {
+            background-color: #70b8ff;
+            text-align: center;
+            font-weight: bold;
+            padding: 4px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .widget ul {
+            padding-left: 18px;
+            margin: 5px 0;
+        }
+
+        /* Карточки в центральной колонке с наплывающим пояснением */
+        .tile {
+            position: relative;
+            display: inline-block;
+            width: 110px;
+            height: 110px;
+            background-color: #fff;
+            border-radius: 6px;
+            padding: 6px;
+            margin: 8px;
+            box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            box-sizing: border-box;
+            vertical-align: top;
+        }
+        .tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+        .tile-caption {
+            position: absolute;
+            left: 0;
+            bottom: -40px; /* Скрыто за нижней границей блока */
+            width: 100%;
+            background-color: rgba(80, 90, 100, 0.75);
+            color: #111;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            padding: 6px 0;
+            text-decoration: none;
+            transition: bottom 0.3s;
+        }
+        .tile:hover .tile-caption {
+            bottom: 0; /* Плавное выплывание снизу при наведении */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>INSTRUCTIONAL DESIGN</h1>
+    </div>
+
+    <div class="nav">
+        <a href="#">ГЛАВНАЯ</a>
+        <a href="#">ОТДЕЛЫ ПРОДАЖ</a>
+        <a href="#">ПОСТАВЩИКИ</a>
+        <a href="#">КОНТАКТЫ</a>
+        <a href="#">О НАС</a>
+    </div>
+
+    <!-- 1. Левая колонка -->
+    <div class="left-col">
+        <div class="widget">
+            <div class="widget-title">Новости</div>
+            <p style="margin:0; text-align: justify;">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Iste accusamus rerum omnis adipisci corporis est possimus dolor sit vero, cumque incidunt exercitationem quibusdam reprehenderit harum asperiores. Qui natus voluptatem optio!
+            </p>
+        </div>
+    </div>
+
+    <!-- 2. Правая колонка -->
+    <div class="right-col">
+        <div class="widget">
+            <div class="widget-title">Контакты</div>
+            <p style="margin:0 0 6px 0;"><b>Адрес:</b> г. Москва, ул. Академика Королева 12</p>
+            <p style="margin:0;"><b>Телефон:</b> 8-999-999-99-99</p>
+        </div>
+        <div class="widget">
+            <div class="widget-title">Услуги</div>
+            <ul>
+                <li>Разработка дизайна</li>
+                <li>Разработка web-приложений</li>
+                <li>Разработка web-сервисов</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. Центральная колонка -->
+    <div class="center-col">
+        <div class="tile">
+            <img src="https://placehold.co" alt="Windows">
+            <a href="#" class="tile-caption">Windows</a>
+        </div>
+        <div class="tile">
+            <img src="https://placehold.co" alt="RSS">
+            <a href="#" class="tile-caption">RSS Feed</a>
+        </div>
+        <div class="tile">
+            <img src="https://placehold.co" alt="Twitter">
+            <a href="#" class="tile-caption">Twitter</a>
+        </div>
+        <div class="tile">
+            <img src="https://placehold.co" alt="LinkedIn">
+            <a href="#" class="tile-caption">LinkedIn</a>
+        </div>
+        <div class="tile">
+            <img src="https://placehold.co" alt="System">
+            <a href="#" class="tile-caption">System</a>
+        </div>
+        <div class="tile">
+            <img src="https://placehold.co" alt="News">
+            <a href="#" class="tile-caption">News</a>
+        </div>
+        <div class="tile">
+            <img src="https://placehold.co" alt="Social">
+            <a href="#" class="tile-caption">Social</a>
+        </div>
+        <div class="tile">
+            <img src="https://placehold.co" alt="Work">
+            <a href="#" class="tile-caption">Work</a>
+        </div>
+    </div>
+
+</body>
+</html>
